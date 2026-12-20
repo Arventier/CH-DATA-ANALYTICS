@@ -95,3 +95,31 @@ SELECT * FROM categorias;  -- esperado: 4 filas
 SELECT * FROM clientes;    -- esperado: 5 filas
 SELECT * FROM productos;   -- esperado: 6 filas
 SELECT * FROM ventas;      -- esperado: 10 filas
+GO
+
+-- Extensión para el Módulo 5: segmentos de ejemplo
+-- En este punto, clientes ya fue recreada en los pasos anteriores.
+DROP TABLE IF EXISTS dbo.segmentos;
+GO
+
+CREATE TABLE dbo.segmentos (
+    id_segmento INT PRIMARY KEY,
+    nombre_segmento VARCHAR(50) NOT NULL
+);
+
+INSERT INTO dbo.segmentos (id_segmento, nombre_segmento)
+VALUES (1, 'Minorista'), (2, 'Empresas');
+
+ALTER TABLE dbo.clientes
+ADD id_segmento INT NULL
+    CONSTRAINT FK_clientes_segmentos
+    REFERENCES dbo.segmentos (id_segmento);
+GO
+
+UPDATE dbo.clientes
+SET id_segmento = 1
+WHERE id_cliente IN (1, 3, 5);
+
+UPDATE dbo.clientes
+SET id_segmento = 2
+WHERE id_cliente IN (2, 4);
